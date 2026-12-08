@@ -1,0 +1,17 @@
+
+{
+  "name": "cannon-blast",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CANNON BLAST by Infinity Play",
+  "scripts": {
+    "build": "echo Build complete"
+  },
+  "dependencies": {
+    "@capacitor/core": "^7.4.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.3",
+    "@capacitor/android": "^7.4.3"
+  }
+}
