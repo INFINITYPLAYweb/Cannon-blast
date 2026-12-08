@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#07101f">
+  <title>CANNON BLAST | Infinity Play</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main id="game-shell">
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">✦</span>
+        <span>INFINITY PLAY</span>
+      </div>
+      <button id="settingsBtn" class="icon-btn">⚙</button>
+    </header>
+
+    <section class="hud">
+      <div class="hud-cell">
+        <small>SCORE</small>
+        <strong id="score">0</strong>
+      </div>
+      <div class="hud-cell">
+        <small>LEVEL</small>
+        <strong id="level">1</strong>
+      </div>
+      <div class="hud-cell">
+        <small>COINS</small>
+        <strong id="coins">0</strong>
+      </div>
+      <div class="hud-cell">
+        <small>LIVES</small>
+        <strong id="lives">♥ ♥ ♥ ♥ ♥</strong>
+      </div>
+    </section>
+
+    <div class="ammo-row">
+      <span>AMMO <b id="ammo">100</b></span>
+      <span id="status">READY</span>
+    </div>
+
+    <div id="stage-wrap">
+      <canvas id="gameCanvas" width="480" height="800"></canvas>
+
+      <div id="overlay" class="overlay">
+        <div class="panel">
+          <div class="eyebrow">INFINITY PLAY PRESENTS</div>
+          <h1 id="panelTitle">CANNON<br><em>BLAST</em></h1>
+          <p id="panelText">Defend your base. Survive the Queen.</p>
+          <button id="mainBtn" class="primary-btn">START GAME</button>
+          <button id="secondaryBtn" class="secondary-btn hidden">SETTINGS</button>
+        </div>
+      </div>
+    </div>
+
+    <section class="controls">
+      <div class="move-control">
+        <span class="control-label">MOVE</span>
+        <div class="move-buttons">
+          <button id="leftBtn" class="control-btn">◀</button>
+          <button id="rightBtn" class="control-btn">▶</button>
+        </div>
+      </div>
+
+      <div class="control-hint">
+        Move the whole cannon left or right
+      </div>
+
+      <button id="fireBtn" class="fire-btn">
+        <span>●</span>
+        <b>FIRE</b>
+      </button>
+    </section>
+
+    <footer>
+      Hold FIRE for continuous shots · Each shot uses 1 cannonball
+    </footer>
+
+  </main>
+
+  <dialog id="settingsDialog" class="settings-dialog">
+    <form method="dialog">
+
+      <div class="dialog-head">
+        <h2>GAME SETTINGS</h2>
+        <button class="close-btn" value="close">✕</button>
+      </div>
+
+      <label class="setting-row">
+        <span>
+          <b>Sound effects</b>
+          <small>Shots, hits and explosions</small>
+        </span>
+        <input id="soundToggle" type="checkbox" checked>
+      </label>
+
+      <label class="setting-row">
+        <span>
+          <b>Background music</b>
+          <small>Ambient game soundtrack</small>
+        </span>
+        <input id="musicToggle" type="checkbox" checked>
+      </label>
+
+      <label class="setting-row">
+        <span>
+          <b>Vibration</b>
+          <small>On supported Android devices</small>
+        </span>
+        <input id="vibrationToggle" type="checkbox" checked>
+      </label>
+
+      <p class="small-note">
+        Your preferences are saved on this device.
+      </p>
+
+    </form>
+  </dialog>
+
+  <script src="game.js"></script>
+</body>
+</html>
