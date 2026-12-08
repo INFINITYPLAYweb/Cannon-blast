@@ -1,0 +1,7 @@
+
+{
+  "appId": "com.infinityplay.cannonblast",
+  "appName": "CANNON BLAST",
+  "webDir": ".",
+  "bundledWebRuntime": false
+}
