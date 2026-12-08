@@ -1,4 +1,3 @@
-
 (() => {
 "use strict";
 
@@ -22,6 +21,10 @@ const AMMO_PACK_SIZE = 250;
 const AMMO_AD_REWARD = 300;
 
 const CHILDREN_PER_QUEEN = 50;
+
+const CANNONBALL_INTERVAL = 0.08;
+const OFFSPRING_HP = 2;
+const PURPLE_HP = 4;
 
 let panelMode = "none";
 let rafActive = false;
@@ -422,8 +425,8 @@ function spawnQueenEnemy() {
   game.enemies.push({
     x:queen.x+(Math.random()*60-30),
     y:queen.y+38,
-    hp:5,
-    maxHp:5,
+    hp:OFFSPRING_HP,
+    maxHp:OFFSPRING_HP,
     kind:"offspring",
     zig:Math.random()<.5?-1:1,
     zigTimer:1,
@@ -440,8 +443,8 @@ function spawnPurpleEnemy(x,y) {
   game.enemies.push({
     x:x ?? (45+Math.random()*390),
     y:y ?? -35,
-    hp:5,
-    maxHp:5,
+    hp:PURPLE_HP,
+    maxHp:PURPLE_HP,
     kind:"purple",
     zig:Math.random()<.5?-1:1,
     zigTimer:1,
@@ -463,7 +466,7 @@ function showOutOfAmmoPanel() {
     "OUT OF<br><em>AMMO</em>",
     "Buy 250 cannonballs for 1,000 coins or watch a sponsored message to receive 300 cannonballs.",
     "BUY 250 BALLS — 1000 COINS",
-    "A MESSAGE FROM OUR SPONSOR",
+    "A MESSAGE FROM OUR SPONSOR FOR 300 AMO",
     "ammo"
   );
 
@@ -525,7 +528,7 @@ function gameOver() {
     "BASE<br><em>DESTROYED</em>",
     "Buy 3 lives for 1,500 coins or watch a sponsored message to receive the full 5-life package.",
     "BUY 3 LIVES — 1500 COINS",
-    "A MESSAGE FROM OUR SPONSOR",
+    "A MESSAGE FROM OUR SPONSOR FOR FULL LIFE PACKAGE",
     "life"
   );
 
@@ -707,11 +710,11 @@ function update(dt) {
     }
   }
 
-  // Cannonballs move every 0.1 seconds.
+  // Cannonballs move every 0.08 seconds.
   for (const ball of game.shots) {
     ball.tick+=dt;
 
-    if (ball.tick>=.1) {
+    if (ball.tick>=CANNONBALL_INTERVAL) {
       ball.tick=0;
       ball.y-=46;
     }
@@ -1255,3 +1258,4 @@ updateHUD();
 draw();
 
 })();
+  
